@@ -1,0 +1,68 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Customer{
+  cid Int @id @default(autoincrement())
+  name String
+  email String @unique
+  phno String @unique
+
+  orders Orders[]
+}
+
+model Products{
+  pid Int @id @default(autoincrement())
+  name String
+  price Float
+
+  orderItems OrderItems[]
+  inventory Inventory?
+
+}
+
+model Orders{
+  oid Int @id @default(autoincrement())
+  cid Int
+  createdAt DateTime @default(now())
+
+  customer Customer @relation(fields: [cid],references: [cid])
+  items OrderItems[]
+}
+
+model OrderItems{
+  o_items_id Int @id @default(autoincrement())
+  oid Int
+  pid Int
+  qty Int
+
+  order Orders @relation(fields: [oid], references: [oid])
+  products Products @relation(fields: [pid], references: [pid])
+}
+
+model Inventory{
+  pid Int @id @default(autoincrement())
+  stock Int
+
+  products Products @relation(fields: [pid],references: [pid])
+}
+
+model InventoryLogs{
+  logid Int @id @default(autoincrement())
+  pid Int 
+  old_stock Int
+  new_stock Int
+  changed_At DateTime @default(now())
+}
