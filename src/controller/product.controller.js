@@ -1,4 +1,4 @@
-var prisma = require("../config/prisma");
+
 
 const insertProduct = async (req, res) => {
     try {
