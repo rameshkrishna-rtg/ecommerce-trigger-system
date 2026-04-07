@@ -34,3 +34,6 @@ const insertProduct = async (req, res) => {
 
 }
 
+module.exports = { insertProduct }
+
+
